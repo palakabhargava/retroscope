@@ -13,7 +13,7 @@ The application provides a cinematic movie discovery experience while demonstrat
 ## ✨ Features
 
 ### 🎬 Movie Discovery Experience
-- Movie, anime, series, and documentary discovery.
+- Discovery of movies, anime, series, and documentaries.
 - Content browsing and categorization.
 - Movie details and metadata.
 - Cinematic visual presentation and filters.
@@ -241,11 +241,13 @@ Working on RetroScope provided practical exposure to:
 
 ## 🧑‍💻 Development Approach
 
-RetroScope was developed with the assistance of AI-powered development tools, including AI-assisted implementation.
+RetroScope was developed using AI-assisted development tools.
 
-The development process involved reviewing AI-generated code, understanding application functionality, testing features, and exploring the purpose and behavior of different components.
+- **Frontend:** The frontend implementation was generated with Lovable.
+- **Backend:** ChatGPT assisted in generating backend code and explaining the purpose, functionality, and behavior of different files.
+- **Understanding and Testing:** The implementation was reviewed, explored, and tested to understand application functionality, component interactions, backend integration, and database workflows.
 
-This project helped strengthen my understanding of full-stack application development, frontend-backend integration, database concepts, application architecture, and deployment workflows.
+This project provided practical exposure to full-stack application architecture, frontend-backend integration, authentication, database management, and deployment.
 
 ## 🔮 Future Improvements
 
