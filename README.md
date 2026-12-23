@@ -20,8 +20,8 @@ The application provides a cinematic movie discovery experience while demonstrat
 
 ### 👤 User Functionality
 - User authentication.
-- Personal watchlist.
-- Viewing history foundation.
+- Personal watchlists.
+- Viewing history functionality.
 - Ratings and reviews.
 - User profile functionality.
 
@@ -38,14 +38,14 @@ The application provides a cinematic movie discovery experience while demonstrat
 - Administrative operations and platform management.
 
 ### 🎞️ OTT-Style Player Interface
-- Custom player interface.
-- Playback control interface.
-- Cinematic visual filters.
-- Subtitle control interface.
-- Audio experience simulation.
+- Custom OTT-style player interface.
+- Simulated playback controls and interactions.
+- Cinematic visual effects and filters.
+- Simulated subtitle controls.
+- Simulated audio experience.
 - Player diagnostics HUD.
 
-**Note:** The player is an interface and interaction demonstration. Actual video playback and a real streaming pipeline are not implemented. Audio and subtitle features are also interface-level simulations.
+**Note:** The player is an interface and interaction demonstration. Actual video playback, audio processing, subtitle processing, and a real streaming pipeline are not implemented.
 
 ## 🛠️ Tech Stack
 
@@ -103,7 +103,7 @@ RetroScope combines a React frontend, Supabase services, PostgreSQL database sto
                             │
                  ┌──────────▼───────────┐
                  │     PostgreSQL       │
-                 │    Database          │
+                 │      Database        │
                  └──────────────────────┘
 ```
 
@@ -128,7 +128,7 @@ PostgreSQL Row Level Security policies provide an additional database-level secu
 
 The application includes Node.js serverless API handlers deployed through Vercel.
 
-The documented administrative API routes include:
+The following administrative API routes are documented:
 
 | Endpoint | Method | Purpose |
 |---|---|---|
@@ -137,13 +137,13 @@ The documented administrative API routes include:
 | `/api/admin/content` | POST | Administrative content operations |
 | `/api/admin/reviews` | POST | Administrative review operations |
 
-These API endpoints support administrative functionality and connect frontend operations with backend processing.
+These endpoints support administrative functionality and connect frontend operations with backend processing.
 
 ## 🗄️ Database Design
 
 RetroScope uses PostgreSQL through Supabase for relational data storage.
 
-The application includes data structures covering:
+The application's data model covers the following areas:
 
 - User profiles.
 - User roles.
@@ -155,7 +155,7 @@ The application includes data structures covering:
 - Reactions.
 - Analytics.
 
-PostgreSQL RLS policies are used to enforce data access restrictions at the database level.
+PostgreSQL RLS policies are used to enforce data access restrictions for supported database operations.
 
 ## ⚡ Frontend & Application Design
 
@@ -216,7 +216,7 @@ Vite will provide a local development URL to access the application.
 
 ## 📂 Project Structure
 
-The project is organized into frontend application code, serverless API handlers, public assets, and Supabase-related resources.
+The following is a simplified overview of the project organization:
 
 ```text
 retroscope/
@@ -247,7 +247,7 @@ Working on RetroScope provided practical exposure to:
 
 RetroScope was developed with the assistance of AI-powered development tools.
 
-The development process involved reviewing generated implementations, understanding application functionality, testing features, and exploring the purpose and behavior of different components.
+The development process involved reviewing AI-generated implementations, understanding application functionality, testing features, and exploring the purpose and behavior of different components.
 
 This project helped strengthen my understanding of full-stack application development, frontend-backend integration, database concepts, application architecture, and deployment workflows.
 
