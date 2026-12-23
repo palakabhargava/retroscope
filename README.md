@@ -1,32 +1,55 @@
 # RetroScope 🎞️
 
-A full-stack OTT-style movie discovery application built with **React, TypeScript, Node.js, and Supabase**.
+A full-stack OTT-style movie discovery and management application built using **React, TypeScript, Node.js, Supabase, and PostgreSQL**.
 
-RetroScope was built as a hands-on project to explore application design, authentication, role-based access, database integration, API development, responsive UI design, and deployment.
+RetroScope is a hands-on full-stack development project created to explore application architecture, frontend-backend integration, authentication, role-based access control, database management, API development, and administrative workflows.
+
+The application provides a cinematic movie discovery experience while demonstrating how different components of a modern web application work together.
 
 ## 🚀 Live Demo
 
-**[Open RetroScope](https://retroscope.vercel.app)**
+**[Explore RetroScope](https://retroscope.vercel.app)**
 
 ## ✨ Features
 
-- 🎬 Movie and series discovery interface
-- 🔐 User authentication
-- 🛡️ Role-based access control for admin functionality
-- ⭐ Ratings and reviews
-- ❤️ Watchlist functionality
-- 📊 Admin analytics and management features
-- 📡 Backend API endpoints
-- 🔔 Global notification/broadcast functionality
-- 🎞️ Interactive movie player interface
-- 📱 Responsive cinematic UI
-- 🔎 Dynamic SEO metadata
-- ⚡ Optimistic UI updates and client-side caching
+### 🎬 Movie Discovery Experience
+- Movie, anime, series, and documentary discovery.
+- Content browsing and categorization.
+- Movie details and metadata.
+- Cinematic visual presentation and filters.
+
+### 👤 User Functionality
+- User authentication.
+- Personal watchlist.
+- Viewing history foundation.
+- Ratings and reviews.
+- User profile functionality.
+
+### 🔐 Authentication & Security
+- Supabase Authentication.
+- Protected application routes.
+- Role-based access control (RBAC).
+- PostgreSQL Row Level Security (RLS).
+
+### 👨‍💻 Administrative Functionality
+- Content management.
+- Review moderation.
+- Administrative analytics dashboard.
+- Administrative operations and platform management.
+
+### 🎞️ OTT-Style Player Interface
+- Custom player interface.
+- Playback control interface.
+- Cinematic visual filters.
+- Subtitle control interface.
+- Audio experience simulation.
+- Player diagnostics HUD.
+
+**Note:** The player is an interface and interaction demonstration. Actual video playback and a real streaming pipeline are not implemented. Audio and subtitle features are also interface-level simulations.
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-
 - React 19
 - TypeScript
 - Vite
@@ -38,82 +61,116 @@ RetroScope was built as a hands-on project to explore application design, authen
 - Recharts
 
 ### Backend & Database
-
 - Node.js
 - Vercel Serverless Functions
 - Supabase
 - PostgreSQL
-- Row Level Security (RLS)
+- PostgreSQL Row Level Security (RLS)
 
 ### Deployment
-
 - Vercel
 
-## 🏗️ Architecture
+## 🏗️ Application Architecture
+
+RetroScope combines a React frontend, Supabase services, PostgreSQL database storage, and Node.js serverless API operations.
 
 ```text
-                    ┌─────────────────────┐
-                    │       User          │
-                    │   React Frontend    │
-                    └──────────┬──────────┘
-                               │
-                    ┌──────────▼──────────┐
-                    │ TanStack Router &   │
-                    │     Query           │
-                    └───────┬───────┬─────┘
-                            │       │
-                 ┌──────────▼──┐ ┌──▼──────────────┐
-                 │  Supabase   │ │ Node.js / Vercel│
-                 │ Auth + DB   │ │ Serverless APIs │
-                 └──────┬──────┘ └────────┬────────┘
-                        │                  │
-                        └────────┬─────────┘
-                                 ▼
-                         ┌───────────────┐
-                         │  PostgreSQL   │
-                         └───────────────┘
+                 ┌──────────────────────┐
+                 │         User         │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │    React Frontend    │
+                 │   TypeScript + Vite  │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │ Application Routing  │
+                 │ & Server State       │
+                 │ TanStack Router      │
+                 │ TanStack Query       │
+                 └──────────┬───────────┘
+                            │
+              ┌─────────────┴──────────────┐
+              │                            │
+     ┌────────▼─────────┐       ┌──────────▼─────────┐
+     │ Supabase Services│       │ Node.js Serverless │
+     │ Authentication  │       │ API Functions      │
+     │ Database Access │       │                     │
+     └────────┬─────────┘       └──────────┬─────────┘
+              │                            │
+              └─────────────┬──────────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │     PostgreSQL       │
+                 │    Database          │
+                 └──────────────────────┘
 ```
+
+### Application Flow
+
+1. Users interact with the application through the React frontend.
+2. TanStack Router manages application navigation.
+3. TanStack Query supports server-state management, caching, and selected optimistic updates.
+4. Supabase provides authentication and database integration.
+5. Node.js serverless functions handle supported backend API operations.
+6. PostgreSQL stores application data, with RLS policies providing database-level access restrictions.
 
 ## 🔐 Authentication & Authorization
 
-The application uses Supabase authentication and role-based access control.
+RetroScope uses Supabase Authentication for user authentication and role-based access control for administrative functionality.
 
-Administrative functionality is protected separately from normal user functionality, with database-level security supported through PostgreSQL Row Level Security policies.
+The application distinguishes between normal user operations and administrative operations.
 
-## 🔌 API Layer
+PostgreSQL Row Level Security policies provide an additional database-level security layer for supported data operations.
 
-The project contains serverless API handlers for administrative operations such as:
+## 🔌 Backend API Layer
 
-```text
-POST /api/admin/broadcast
-GET  /api/admin/analytics
-POST /api/admin/content
-POST /api/admin/reviews
-```
+The application includes Node.js serverless API handlers deployed through Vercel.
 
-These APIs connect the frontend with backend operations and database functionality.
+The documented administrative API routes include:
 
-## 🗄️ Database
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/admin/broadcast` | POST | Administrative broadcast operations |
+| `/api/admin/analytics` | GET | Retrieve administrative analytics |
+| `/api/admin/content` | POST | Administrative content operations |
+| `/api/admin/reviews` | POST | Administrative review operations |
 
-RetroScope uses PostgreSQL through Supabase.
+These API endpoints support administrative functionality and connect frontend operations with backend processing.
 
-The project includes data structures for areas such as:
+## 🗄️ Database Design
 
-- User profiles
-- User roles
-- Content
-- Watch history
-- Watchlists
-- Ratings
-- Reviews
-- Reactions
-- Analytics
+RetroScope uses PostgreSQL through Supabase for relational data storage.
+
+The application includes data structures covering:
+
+- User profiles.
+- User roles.
+- Movie and series content.
+- Watch history.
+- Personal watchlists.
+- Ratings.
+- Reviews.
+- Reactions.
+- Analytics.
+
+PostgreSQL RLS policies are used to enforce data access restrictions at the database level.
 
 ## ⚡ Frontend & Application Design
 
-The application uses TanStack Query for server-state management and caching, along with optimistic updates for selected user interactions.
+The frontend follows a component-driven approach to organize application functionality.
 
-The UI focuses on a cinematic OTT-style experience with responsive layouts, interactive components, animations, and custom player interfaces.
+Key implementation areas include:
+
+- React component-based UI development.
+- Type-safe application development using TypeScript.
+- Application navigation using TanStack Router.
+- Server-state management and caching using TanStack Query.
+- Optimistic updates for selected user interactions.
+- Animations and visual effects using Framer Motion and GSAP.
+- Data visualization using Recharts.
+- Responsive layouts using Tailwind CSS.
 
 ## 🚀 Running Locally
 
@@ -121,60 +178,98 @@ The UI focuses on a cinematic OTT-style experience with responsive layouts, inte
 
 - Node.js
 - npm
-- Supabase project
+- A Supabase project
 
-### Installation
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/palakabhargava/retroscope.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd retroscope
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
 ```
 
-### Environment Variables
+### 4. Configure Environment Variables
 
-Create a `.env` file using the provided `.env.example` file and configure the required Supabase values.
+Create a `.env` file in the project root and configure the variables required by the application.
 
-### Start Development Server
+Refer to the repository's `.env.example` file for the actual variable names and configuration instructions.
+
+**Security:** Never commit private API keys, Supabase service-role credentials, or other sensitive environment variables to GitHub.
+
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-The application can then be accessed through the local development URL provided by Vite.
+Vite will provide a local development URL to access the application.
 
 ## 📂 Project Structure
+
+The project is organized into frontend application code, serverless API handlers, public assets, and Supabase-related resources.
 
 ```text
 retroscope/
 ├── api/          # Serverless API handlers
 ├── src/          # React application
 ├── public/       # Public assets
-├── supabase/     # Supabase/database related files
-├── docs/         # Project documentation
+├── supabase/     # Supabase-related resources
 └── README.md
 ```
 
-## 🎯 What I Learned
+## 🎯 Learning Outcomes
 
-This project helped me gain practical experience with:
+Working on RetroScope provided practical exposure to:
 
-- Full-stack application development
-- React and TypeScript
-- REST API integration
-- Authentication and authorization
-- PostgreSQL database integration
-- Row Level Security
-- Serverless backend development
-- State management and caching
-- Responsive UI development
-- Application deployment with Vercel
+- Full-stack application architecture.
+- Frontend and backend integration.
+- React and TypeScript application development.
+- REST API development and integration.
+- Authentication and role-based authorization.
+- PostgreSQL database integration.
+- Row Level Security and database access control.
+- Node.js serverless backend development.
+- Client-side state management and caching.
+- Responsive UI development.
+- Application deployment using Vercel.
+
+## 🧑‍💻 Development Approach
+
+RetroScope was developed with the assistance of AI-powered development tools.
+
+The development process involved reviewing generated implementations, understanding application functionality, testing features, and exploring the purpose and behavior of different components.
+
+This project helped strengthen my understanding of full-stack application development, frontend-backend integration, database concepts, application architecture, and deployment workflows.
+
+## 🔮 Future Improvements
+
+Potential future enhancements include:
+
+- Real movie data integration.
+- Improved mobile optimization.
+- Actual video playback and streaming integration.
+- Subscription management.
+- Payment integration.
+- Recommendation functionality.
+
+These are planned improvements, not currently implemented features.
 
 ## 📌 Project Status
 
-Completed and deployed as a personal full-stack development project.
+**Completed and deployed** as a full-stack application development and learning project.
 
 ## 🔗 Links
 
 - **Live Application:** https://retroscope.vercel.app
-- **Source Code:** https://github.com/palakabhargava/retroscope
+- **GitHub Repository:** https://github.com/palakabhargava/retroscope
+- **GitHub Profile:** https://github.com/palakabhargava
